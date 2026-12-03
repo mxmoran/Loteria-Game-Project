@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Player Registration</title>
+
+     <link rel="stylesheet" href="{{ url_for('static', filename='Login.css') }}">
+
+</head>
+<body>
+<form class="form-container" method="POST" action="{{ url_for('Login') }}"> 
+    <h1>Create Player Account</h1>
+
+    <form method="POST" action="{{ url_for('Register') }}">
+
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+
+    <br><br>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+
+      <br><br>
+
+        <button type="submit">Register</button>
+        
+    
+
+    <p>
+        Already have an account?
+        <a href="{{ url_for('Login') }}">Login here</a>
+    </p>
+</form>
+</body>
+</html>

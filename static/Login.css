@@ -1,0 +1,39 @@
+body {
+    background-image: url("https://storage.googleapis.com/production-ipower-v1-0-5/765/229765/79kST4lG/bdd8d0b125be49a491fe2d631a9f1d2d");
+    background-position: center 20px;
+    background-repeat: no-repeat;
+    background-size: 600px auto;
+
+    background-color: rgb(71, 46, 228);
+    text-align: center;
+    font-family: 'Futura';
+    height: 100vh;
+    margin: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.form-container {
+    width: 350px;
+    min-height: 200px;
+    padding: 45px;
+
+     display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.2);
+    text-align: center;
+
+     border: 2px solid black;
+    padding: 25px;
+    display: inline-block;
+    background-color: white;
+}
+
