@@ -6,32 +6,53 @@
     <meta charset="UTF-8">
     <title>Player Registration</title>
 
-     <link rel="stylesheet" href="{{ url_for('static', filename='Login.css') }}">
-
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='Login.css') }}">
 </head>
-<body>
-<form class="form-container" method="POST" action="{{ url_for('Login') }}"> 
-    <h1>Create Player Account</h1>
 
-    <form method="POST" action="{{ url_for('Register') }}">
+<body>
+
+    <form class="form-container" method="POST"
+          action="{{ url_for('Register') }}">
+
+        <h1>Create Player Account</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <p class="message {{ category }}">
+            {{ message }}
+        </p>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
 
         <label for="username">Username:</label>
-        <input type="text" id="username" name="username" required>
+        <input type="text" id="username"
+               name="username" required>
 
-    <br><br>
+        <br><br>
+
         <label for="password">Password:</label>
-        <input type="password" id="password" name="password" required>
+        <input type="password" id="password"
+               name="password" required>
 
-      <br><br>
+        <br><br>
+
+        <label for="confirm_password">Confirm Password:</label>
+        <input type="password" id="confirm_password"
+               name="confirm_password" required>
+
+        <br><br>
 
         <button type="submit">Register</button>
-        
-    
 
-    <p>
-        Already have an account?
-        <a href="{{ url_for('Login') }}">Login here</a>
-    </p>
-</form>
+        <p>
+            Already have an account?
+            <a href="{{ url_for('Login') }}">Login here</a>
+        </p>
+
+    </form>
+
 </body>
 </html>

@@ -37,3 +37,23 @@ body {
     background-color: white;
 }
 
+/* Flask authentication messages */
+.message {
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    font-size: 14px;
+    text-align: center;
+}
+
+    .message.error {
+        color: #b91c1c;
+        background-color: #fee2e2;
+        border: 1px solid #f87171;
+    }
+
+    .message.success {
+        color: #166534;
+        background-color: #dcfce7;
+        border: 1px solid #86efac;
+    }
