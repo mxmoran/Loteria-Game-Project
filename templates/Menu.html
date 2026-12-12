@@ -1,34 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
-
+<link rel="stylesheet" href="{{ url_for('static', filename='Menu.css') }}">
 <head>
     <meta charset="UTF-8">
     <title>Loteria Main Menu</title>
 </head>
 
 <body>
-
-    <h1>Welcome, {{ username }}!</h1>
-
-    <h2>Loteria Main Menu</h2>
+     <div class="menu-container"> 
+        <h1>Welcome, {{ username }}!</h1>
+        <h2>Choose your game mode</h2>
 
     <form action="{{ url_for('Party') }}" method="GET">
-        <button type="submit">Party Mode</button>
+    <button type="submit" class="menu-button">Party Mode</button>
     </form>
 
-    <button disabled>Blitz Mode</button>
+    <button disabled class="menu-button">Blitz Mode</button>
 
-    <button disabled>Player vs. AI</button>
-
+    <button disabled class="menu-button">Player vs. AI</button>
+<div class="account-button-row">
     <form action="{{ url_for('Profile') }}" method="GET">
-        <button type="submit">My Profile</button>
+        <button  type="submit" class="other-button">My Profile</button>
     </form>
 
-    <br><br>
 
     <form action="{{ url_for('Logout') }}" method="POST">
-        <button type="submit">Logout</button>
+        <button type="submit" class="other-button">Logout</button>
     </form>
-
+</div>
 </body>
 </html>
