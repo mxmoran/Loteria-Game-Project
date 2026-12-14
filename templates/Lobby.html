@@ -19,7 +19,9 @@
           data-login-url="{{ url_for('Login') }}"
           data-party-url="{{ url_for('Party') }}">
 
-        <h1>Party Lobby</h1>
+        <h1>
+            {{ "Blitz Lobby" if room.mode == "blitz" else "Party Lobby" }}
+        <h1>
 
         {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
