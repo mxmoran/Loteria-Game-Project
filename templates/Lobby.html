@@ -15,6 +15,7 @@
           data-state-url="{{ url_for('LobbyState', room_code=room.room_code) }}"
           data-ready-url="{{ url_for('SetReady', room_code=room.room_code) }}"
           data-leave-url="{{ url_for('LeaveParty', room_code=room.room_code) }}"
+          data-start-url="{{ url_for('StartGame', room_code=room.room_code) }}"
           data-login-url="{{ url_for('Login') }}"
           data-party-url="{{ url_for('Party') }}">
 

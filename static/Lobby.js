@@ -6,6 +6,7 @@ const loginUrl = lobby.dataset.loginUrl;
 const partyUrl = lobby.dataset.partyUrl;
 const readyUrl = lobby.dataset.readyUrl;
 const leaveUrl = lobby.dataset.leaveUrl;
+const startUrl = lobby.dataset.startUrl;
 
 // Retrieve the elements that will be updated.
 const playerList = document.getElementById("playerList");
@@ -23,6 +24,7 @@ let currentReady = false;
 let currentRoomStatus = null;
 let readinessUpdating = false;
 let leavingParty = false;
+let startingGame = false;
 
 // Updates readiness controls using the server state.
 // Updates lobby controls using the latest server state.
@@ -79,7 +81,7 @@ function updateReadinessControls(data) {
     }
 
     // Remain disabled until the game engine exists.
-    startButton.disabled = true;
+    startButton.disabled = !isHost || !data.can_start || startingGame || leavingParty;
 
     // Update the Leave Party button.
     leaveButton.disabled =
@@ -127,6 +129,15 @@ async function updateLobby() {
 
         // Convert the JSON response into JavaScript data.
         const data = await response.json();
+
+        if (data.status === "playing" && data.game_url) {
+
+            pollingActive = false;
+
+            window.location.href = data.game_url;
+
+            return;
+        }
 
         // Update the room information.
         playerCount.textContent =
@@ -308,6 +319,55 @@ async function leaveParty() {
     }
 }
 
+async function startGame() {
+
+    if (startingGame || leavingParty ||
+        currentRoomStatus !== "waiting") {
+        return;
+    }
+
+    startingGame = true;
+    startButton.disabled = true;
+    leaveButton.disabled = true;
+
+    try {
+
+        const response = await fetch(startUrl, {
+            method: "POST"
+        });
+
+        if (response.status === 401) {
+
+            pollingActive = false;
+            window.location.href = loginUrl;
+            return;
+        }
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.error || "Unable to start game."
+            );
+        }
+
+        pollingActive = false;
+
+        window.location.href = data.game_url;
+
+    } catch (error) {
+
+        console.error("Start game error:", error);
+
+        actionMessage.textContent = error.message;
+        actionMessage.style.color = "red";
+
+    } finally {
+
+        startingGame = false;
+    }
+}
+
 // Displays all participating players.
 function renderPlayers(players) {
 
@@ -376,6 +436,14 @@ if (leaveButton) {
     leaveButton.addEventListener(
         "click",
         leaveParty
+    );
+}
+
+if (startButton) {
+
+    startButton.addEventListener(
+        "click",
+        startGame
     );
 }
 

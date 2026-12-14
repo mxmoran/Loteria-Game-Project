@@ -12,17 +12,19 @@
         <h2>Choose your game mode</h2>
 
     <form action="{{ url_for('Party') }}" method="GET">
-    <button type="submit" class="menu-button">Party Mode</button>
+        <button type="submit" class="menu-button">Party Mode</button>
     </form>
 
-    <button disabled class="menu-button">Blitz Mode</button>
+    <form action="{{ url_for('BlitzMenu') }}" method="GET">
+        <button type="submit" class="menu-button">Blitz Mode</button>
+    </form>
 
     <button disabled class="menu-button">Player vs. AI</button>
+
 <div class="account-button-row">
     <form action="{{ url_for('Profile') }}" method="GET">
-        <button  type="submit" class="other-button">My Profile</button>
+        <button type="submit" class="other-button">My Profile</button>
     </form>
-
 
     <form action="{{ url_for('Logout') }}" method="POST">
         <button type="submit" class="other-button">Logout</button>

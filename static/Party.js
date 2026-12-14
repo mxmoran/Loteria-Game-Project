@@ -28,7 +28,7 @@ function setPartyControlsDisabled(disabled) {
     }
 
     if (roomCodeInput) {
-        roomCodeInput.disabled = disabled;
+        roomCodeInput.readOnly = disabled;
     }
 }
 
