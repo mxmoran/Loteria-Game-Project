@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Player Profile</title>
     <link rel="stylesheet"
           href="{{ url_for('static', filename='Profile.css') }}">
@@ -10,65 +11,104 @@
 
 <body>
 
-    <h1>Player Profile</h1>
-    {% with messages = get_flashed_messages(with_categories=true) %}
-    {% if messages %}
-    {% for category, message in messages %}
-    <p class="message {{ category }}">
-        {{ message }}
-    </p>
-    {% endfor %}
-    {% endif %}
-    {% endwith %}
+    <main id="profile" class="profile-panel">
 
-    <img src="{{ url_for('static', filename=user.avatar) }}"
-         alt="Player Profile Picture"
-         class="profile-avatar">
+        <header class="profile-header">
+            <h1>Player Profile</h1>
 
-    <h2>{{ user.username }}</h2>
+            <img id="avatarPreview"
+                 src="{{ url_for('static', filename=user.avatar) }}"
+                 alt="Player Profile Picture"
+                 class="profile-avatar">
 
-    <p>
-        Member since:
-        {{ user.created_at.strftime('%B %d, %Y') }}
-    </p>
+            <h2 class="profile-username">{{ user.username }}</h2>
 
-    <h2>Player Statistics</h2>
+            <p class="profile-subtitle">
+                Member since:
+                {{ user.created_at.strftime('%B %d, %Y') }}
+            </p>
+        </header>
 
-    <p>Games Played: {{ statistics.games_played }}</p>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <p class="message {{ category }}">
+            {{ message }}
+        </p>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
 
-    <p>Wins: {{ statistics.wins }}</p>
+        <p id="profileMessage" class="profile-status" aria-live="polite"></p>
 
-    <p>Losses: {{ statistics.losses }}</p>
+        <section class="profile-card">
+            <h2>Player Statistics</h2>
 
-    <p>Draws: {{ statistics.draws }}</p>
+            <div class="stats-list">
+                <div class="stat-row">
+                    <span class="stat-label">Games Played</span>
+                    <span class="stat-value">{{ statistics.games_played }}</span>
+                </div>
 
-    <p>Win Rate: {{ statistics.win_rate }}%</p>
+                <div class="stat-row">
+                    <span class="stat-label">Wins</span>
+                    <span class="stat-value">{{ statistics.wins }}</span>
+                </div>
 
-    <h3>Change Profile Picture</h3>
+                <div class="stat-row">
+                    <span class="stat-label">Losses</span>
+                    <span class="stat-value">{{ statistics.losses }}</span>
+                </div>
 
-    <form action="{{ url_for('UploadAvatar') }}"
-          method="POST"
-          enctype="multipart/form-data">
+                <div class="stat-row">
+                    <span class="stat-label">Draws</span>
+                    <span class="stat-value">{{ statistics.draws }}</span>
+                </div>
 
-        <input type="file"
-               name="avatar"
-               accept="image/png,image/jpeg,image/webp"
-               required>
+                <div class="stat-row">
+                    <span class="stat-label">Win Rate</span>
+                    <span class="stat-value">{{ statistics.win_rate }}%</span>
+                </div>
+            </div>
+        </section>
 
-        <br><br>
+        <section class="profile-card">
+            <h2>Change Profile Picture</h2>
 
-        <button type="submit">Upload Picture</button>
+            <form id="avatarForm"
+                  action="{{ url_for('UploadAvatar') }}"
+                  method="POST"
+                  enctype="multipart/form-data"
+                  class="profile-form">
 
-    </form>
+                <input id="avatarInput"
+                       type="file"
+                       name="avatar"
+                       accept="image/png,image/jpeg,image/webp"
+                       class="file-input"
+                       required>
 
-    <p>Supported formats: PNG, JPEG, WebP.</p>
-    <p>Maximum file size: 5 MB.</p>
+                <button id="uploadButton"
+                        type="submit"
+                        class="primary-profile-btn">
+                    Upload Picture
+                </button>
 
-    <br><br>
+            </form>
 
-    <a href="{{ url_for('Menu') }}">
-        Back to Main Menu
-    </a>
+            <p class="profile-hint">Supported formats: PNG, JPEG, WebP.</p>
+            <p class="profile-hint">Maximum file size: 5 MB.</p>
+        </section>
+
+        <div class="profile-footer">
+            <a href="{{ url_for('Menu') }}" class="back-menu-btn">
+                Back to Main Menu
+            </a>
+        </div>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='Profile.js') }}" defer></script>
 
 </body>
 
