@@ -1,0 +1,203 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    position: relative;
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+    font-family: 'Futura', sans-serif;
+    color: #fff8e7;
+    background-color: #0d1017;
+    background-image: url("https://cdn.unifiedcommerce.com/content/product/media/large/21081600019-1-E1FB83AC-C2D9-49A2-CF93A36480369800.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        180deg,
+        rgba(12, 16, 28, 0.72) 0%,
+        rgba(12, 16, 28, 0.84) 100%
+    );
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+.mode-panel {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 500px;
+    padding: 28px 24px;
+    border-radius: 12px;
+    background-color: rgba(0, 0, 0, 0.864);
+    border: 2px solid #eab308;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.mode-header {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.mode-header h1 {
+    margin: 0 0 6px;
+    font-size: 30px;
+    color: #facc15;
+}
+
+.mode-subtitle {
+    margin: 0;
+    font-size: 15px;
+    color: #fde68a;
+}
+
+.mode-status {
+    min-height: 18px;
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.mode-banner {
+    padding: 10px 15px;
+    margin: 10px 0 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 14px;
+    text-align: center;
+    border: 1px solid #ccc;
+}
+
+.mode-card {
+    padding: 16px;
+    margin-bottom: 14px;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(250, 204, 21, 0.35);
+}
+
+.mode-card h2 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    color: #fffbeb;
+}
+
+.mode-card p {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: #e5e7eb;
+}
+
+.mode-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mode-form.inline-join {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.room-code-input {
+    flex: 1 1 160px;
+    padding: 10px 12px;
+    font-size: 16px;
+    font-family: 'Futura', sans-serif;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-align: center;
+    border-radius: 6px;
+    border: 2px solid #eab308;
+    background-color: #fffbeb;
+    color: #111827;
+}
+
+.room-code-input:focus {
+    outline: none;
+    background-color: #fef08a;
+}
+
+.primary-mode-btn,
+.secondary-mode-btn,
+.back-menu-btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    font-family: 'Futura', sans-serif;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.primary-mode-btn {
+    width: 100%;
+    background-color: #f97316;
+    border: 2px solid #fb923c;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.primary-mode-btn:hover:not(:disabled) {
+    background-color: #ea580c;
+}
+
+.primary-mode-btn:disabled,
+.secondary-mode-btn:disabled {
+    background-color: #94a3b8;
+    border-color: #94a3b8;
+    color: #1e293b;
+    cursor: not-allowed;
+}
+
+.secondary-mode-btn {
+    background-color: #facc15;
+    border: 2px solid #facc15;
+    color: #111827;
+    font-weight: bold;
+}
+
+.secondary-mode-btn:hover:not(:disabled) {
+    background-color: #fde047;
+}
+
+.mode-footer {
+    margin-top: 16px;
+    text-align: center;
+}
+
+.back-menu-btn {
+    display: inline-block;
+    padding: 8px 16px;
+    font-size: 14px;
+    background-color: transparent;
+    border: 1px solid rgba(253, 230, 138, 0.45);
+    color: #fde68a;
+}
+
+.back-menu-btn:hover {
+    background-color: #facc15;
+    border-color: #facc15;
+    color: #111827;
+}
