@@ -18,17 +18,17 @@ function setPartyMessage(message, isError = false) {
     partyActionMessage.style.color = isError ? "#fca5a5" : "#86efac";
 }
 
-function setPartyControlsDisabled(disabled) {
+function setPartyControlsDisabled(readonly) {
     if (createPartyButton) {
-        createPartyButton.disabled = disabled;
+        createPartyButton.readOnly = readonly;
     }
 
     if (joinPartyButton) {
-        joinPartyButton.disabled = disabled;
+        joinPartyButton.readOnly = readonly;
     }
 
     if (roomCodeInput) {
-        roomCodeInput.readOnly = disabled;
+        roomCodeInput.readOnly = readonly;
     }
 }
 

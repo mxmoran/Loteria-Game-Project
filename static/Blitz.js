@@ -18,17 +18,17 @@ function setBlitzMessage(message, isError = false) {
     blitzActionMessage.style.color = isError ? "#fca5a5" : "#fde047";
 }
 
-function setBlitzControlsDisabled(disabled) {
+function setBlitzControlsDisabled(readonly) {
     if (createBlitzButton) {
-        createBlitzButton.disabled = disabled;
+        createBlitzButton.readOnly = readonly;
     }
 
     if (joinBlitzButton) {
-        joinBlitzButton.disabled = disabled;
+        joinBlitzButton.readOnly = readonly;
     }
 
     if (blitzCodeInput) {
-        blitzCodeInput.disabled = disabled;
+        blitzCodeInput.readOnly = readonly;
     }
 }
 
