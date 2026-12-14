@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loteria Blitz Mode</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Blitz.css') }}">
+</head>
+
+<body>
+    <main id="blitzMenu" class="mode-panel">
+        <header class="mode-header">
+            <h1>Blitz Party Mode</h1>
+            <p class="mode-subtitle">Welcome, {{ user.username }}!</p>
+        </header>
+
+        <div class="blitz-badge">
+            Fast-paced Loteria: cards are drawn every 1.0 second!
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+            <p class="mode-banner {{ category }}">
+                {{ message }}
+            </p>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <p id="blitzActionMessage" class="mode-status" aria-live="polite"></p>
+
+        <section class="mode-card">
+            <h2>Create Blitz Party</h2>
+            <p>Create a high-speed room and invite your friends.</p>
+            <form id="createBlitzForm"
+                  action="{{ url_for('CreateBlitzParty') }}"
+                  method="POST"
+                  class="mode-form">
+                <button id="createBlitzButton"
+                        type="submit"
+                        class="primary-mode-btn">
+                    Create Blitz Party
+                </button>
+            </form>
+        </section>
+
+        <section class="mode-card">
+            <h2>Join a Blitz Party</h2>
+            <p>Enter a room code to join your friends.</p>
+            <form id="joinBlitzForm"
+                  action="{{ url_for('JoinBlitzParty') }}"
+                  method="POST"
+                  class="mode-form inline-join">
+                <label for="blitzCodeInput" class="sr-only">Room Code:</label>
+                <input type="text"
+                       id="blitzCodeInput"
+                       name="room_code"
+                       minlength="6"
+                       maxlength="6"
+                       placeholder="Enter room code"
+                       autocomplete="off"
+                       class="room-code-input"
+                       required>
+                <button id="joinBlitzButton"
+                        type="submit"
+                        class="secondary-mode-btn">
+                    Join Blitz Party
+                </button>
+            </form>
+        </section>
+
+        <div class="mode-footer">
+            <a href="{{ url_for('Menu') }}" class="back-menu-btn">
+                Back to Main Menu
+            </a>
+        </div>
+
+        <script src="{{ url_for('static', filename='Blitz.js') }}" defer></script>
+
+    </main>
+
+</body>
+
+</html>
