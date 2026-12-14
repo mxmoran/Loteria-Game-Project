@@ -18,7 +18,6 @@ const startButton = document.getElementById("startButton");
 const readinessStatus = document.getElementById("readinessStatus");
 const actionMessage = document.getElementById("actionMessage");
 const leaveButton = document.getElementById("leaveButton");
-const joinNotification = document.getElementById("joinNotification");
 
 let pollingActive = true;
 let currentReady = false;
@@ -27,26 +26,7 @@ let readinessUpdating = false;
 let leavingParty = false;
 let startingGame = false;
 
-let knownPlayerMap = new Map();
-let firstPollDone = false;
-
-// Displays a temporary banner message.
-function showBanner(message, color) {
-
-    if (!joinNotification) {
-        return;
-    }
-
-    joinNotification.textContent = message;
-    joinNotification.style.backgroundColor = color;
-    joinNotification.style.color = "white";
-    joinNotification.style.display = "block";
-
-    setTimeout(() => {
-        joinNotification.style.display = "none";
-    }, 3500);
-}
-
+// Updates readiness controls using the server state.
 // Updates lobby controls using the latest server state.
 function updateReadinessControls(data) {
 
@@ -69,32 +49,17 @@ function updateReadinessControls(data) {
 
     readyButton.hidden = isHost;
 
-    // Update host controls.
-    if (isHost) {
-
-        startButton.textContent = data.can_start
-            ? "Start Game (All Players Ready)"
-            : "Start Game (Waiting for Players)";
-
-        startButton.disabled = !data.can_start || startingGame;
-    }
-
     // Update guest readiness controls.
-    if (!isHost && !readinessUpdating) {
+    if (!readinessUpdating) {
 
         currentReady = currentPlayer.is_ready;
 
         readyButton.textContent = currentReady
             ? "Unready"
-            : "Ready Up";
-
-        readyButton.style.backgroundColor = currentReady
-            ? "#f59e0b"
-            : "#10b981";
-
-        readyButton.style.color = "white";
+            : "Ready";
 
         readyButton.disabled =
+            isHost ||
             data.status !== "waiting" ||
             leavingParty;
     }
@@ -106,6 +71,17 @@ function updateReadinessControls(data) {
 
     readinessStatus.textContent =
         `Players Ready: ${readyCount}/${data.player_count}`;
+
+    // Update the host's Start Game button.
+    if (isHost) {
+
+        startButton.textContent = data.can_start
+            ? "Start Game (All Players Ready)"
+            : "Start Game (Waiting for Players)";
+    }
+
+    // Remain disabled until the game engine exists.
+    startButton.disabled = !isHost || !data.can_start || startingGame || leavingParty;
 
     // Update the Leave Party button.
     leaveButton.disabled =
@@ -154,51 +130,14 @@ async function updateLobby() {
         // Convert the JSON response into JavaScript data.
         const data = await response.json();
 
-        // Redirect all players immediately when the host starts the game.
         if (data.status === "playing" && data.game_url) {
 
             pollingActive = false;
-            connectionStatus.textContent = "Game starting! Launching...";
-            connectionStatus.style.color = "green";
+
             window.location.href = data.game_url;
+
             return;
         }
-
-        // Announce newly joined or departed players.
-        if (firstPollDone) {
-
-            const currentIds = new Set(
-                data.players.map(player => player.user_id)
-            );
-
-            for (const player of data.players) {
-
-                if (!knownPlayerMap.has(player.user_id)) {
-                    showBanner(
-                        `🎉 ${player.username} joined the party!`,
-                        "#2563eb"
-                    );
-                }
-            }
-
-            for (const [id, username] of knownPlayerMap.entries()) {
-
-                if (!currentIds.has(id)) {
-                    showBanner(
-                        `${username} left the party.`,
-                        "#dc2626"
-                    );
-                }
-            }
-        }
-
-        knownPlayerMap.clear();
-
-        for (const player of data.players) {
-            knownPlayerMap.set(player.user_id, player.username);
-        }
-
-        firstPollDone = true;
 
         // Update the room information.
         playerCount.textContent =
@@ -238,6 +177,7 @@ async function updateLobby() {
         }
     }
 }
+
 
 // Sends the player's new readiness to Flask.
 async function toggleReady() {
@@ -288,11 +228,7 @@ async function toggleReady() {
 
         readyButton.textContent = currentReady
             ? "Unready"
-            : "Ready Up";
-
-        readyButton.style.backgroundColor = currentReady
-            ? "rgb(255,0,0)"
-            : "rgb(0, 210, 0)";
+            : "Ready";
 
         actionMessage.textContent = data.message;
         actionMessage.style.color = "green";
@@ -307,48 +243,9 @@ async function toggleReady() {
     } finally {
 
         readinessUpdating = false;
-        readyButton.disabled = false;
-        leaveButton.disabled = false;
-    }
-}
 
-// Host starts the game.
-async function startGame() {
-
-    if (startingGame || !startUrl) {
-        return;
-    }
-
-    startingGame = true;
-    startButton.disabled = true;
-
-    try {
-
-        const response = await fetch(startUrl, {
-            method: "POST"
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-
-            throw new Error(
-                data.error || "Unable to start game."
-            );
-        }
-
-        pollingActive = false;
-        window.location.href = data.game_url;
-
-    } catch (error) {
-
-        console.error("Start game error:", error);
-
-        actionMessage.textContent = error.message;
-        actionMessage.style.color = "red";
-
-        startingGame = false;
-        startButton.disabled = false;
+        // The next successful poll will re-enable
+        // the button if the room is still waiting.
     }
 }
 
@@ -422,6 +319,55 @@ async function leaveParty() {
     }
 }
 
+async function startGame() {
+
+    if (startingGame || leavingParty ||
+        currentRoomStatus !== "waiting") {
+        return;
+    }
+
+    startingGame = true;
+    startButton.disabled = true;
+    leaveButton.disabled = true;
+
+    try {
+
+        const response = await fetch(startUrl, {
+            method: "POST"
+        });
+
+        if (response.status === 401) {
+
+            pollingActive = false;
+            window.location.href = loginUrl;
+            return;
+        }
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.error || "Unable to start game."
+            );
+        }
+
+        pollingActive = false;
+
+        window.location.href = data.game_url;
+
+    } catch (error) {
+
+        console.error("Start game error:", error);
+
+        actionMessage.textContent = error.message;
+        actionMessage.style.color = "red";
+
+    } finally {
+
+        startingGame = false;
+    }
+}
+
 // Displays all participating players.
 function renderPlayers(players) {
 
@@ -453,8 +399,6 @@ function renderPlayers(players) {
             ? " (Host)"
             : "";
 
-        role.style.color = "#2563eb";
-
         // Create the player's readiness status.
         const readiness = document.createElement("span");
 
@@ -465,10 +409,6 @@ function renderPlayers(players) {
         readiness.style.color = player.is_ready
             ? "green"
             : "gray";
-
-        readiness.style.fontWeight = player.is_ready
-            ? "bold"
-            : "normal";
 
         // Assemble the player entry.
         playerContainer.append(
@@ -482,7 +422,7 @@ function renderPlayers(players) {
     }
 }
 
-// Listen for button clicks.
+// Listen for readiness button clicks.
 if (readyButton) {
 
     readyButton.addEventListener(
@@ -491,19 +431,19 @@ if (readyButton) {
     );
 }
 
-if (startButton) {
-
-    startButton.addEventListener(
-        "click",
-        startGame
-    );
-}
-
 if (leaveButton) {
 
     leaveButton.addEventListener(
         "click",
         leaveParty
+    );
+}
+
+if (startButton) {
+
+    startButton.addEventListener(
+        "click",
+        startGame
     );
 }
 

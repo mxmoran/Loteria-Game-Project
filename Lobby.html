@@ -17,9 +17,9 @@
           data-leave-url="{{ url_for('LeaveParty', room_code=room.room_code) }}"
           data-start-url="{{ url_for('StartGame', room_code=room.room_code) }}"
           data-login-url="{{ url_for('Login') }}"
-          data-party-url="{{ url_for('BlitzMenu') if room.mode == 'blitz' else url_for('Party') }}">
+          data-party-url="{{ url_for('Party') }}">
 
-        <h1>{% if room.mode == 'blitz' %}Blitz{% else %}Party{% endif %} Lobby</h1>
+        <h1>Party Lobby</h1>
 
         {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
@@ -34,10 +34,6 @@
         <h2>Room Code: {{ room.room_code }}</h2>
 
         <p>Share this code with your friends!</p>
-
-        <div id="joinNotification"
-             class="lobby-banner"
-             style="display: none;"></div>
 
         <p id="roomStatus">
             Room Status: {{ room.status }}
@@ -68,9 +64,9 @@
                 {% endif %}
 
                 {% if player.is_ready %}
-                <span style="color: green; font-weight: bold;">- Ready</span>
+                <span>- Ready</span>
                 {% else %}
-                <span style="color: gray;">- Not Ready</span>
+                <span>- Not Ready</span>
                 {% endif %}
 
             </div>
@@ -79,27 +75,13 @@
 
         </div>
 
-        {% if is_host %}
-
-        <button id="startButton" disabled>
-            Start Game (Waiting for Players)
-        </button>
-
-        <button id="readyButton" hidden>
-            Ready
-        </button>
-
-        {% else %}
-
         <button id="startButton" hidden disabled>
             Start Game
         </button>
 
-        <button id="readyButton">
-            Ready Up
+        <button id="readyButton" hidden disabled>
+            Ready
         </button>
-
-        {% endif %}
 
         <p id="readinessStatus">
             Waiting for player readiness...
@@ -107,14 +89,14 @@
 
         <p id="actionMessage"></p>
 
-        <button id="leaveButton">
+        <button id="leaveButton" disabled>
             Leave Party
         </button>
 
         <br><br>
 
-        <a href="{{ url_for('BlitzMenu') if room.mode == 'blitz' else url_for('Party') }}">
-            Back to Menu
+        <a href="{{ url_for('Party') }}">
+            Back to Party Menu
         </a>
 
     </main>
