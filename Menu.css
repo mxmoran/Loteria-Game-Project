@@ -1,0 +1,79 @@
+body{
+    background-color: rgb(82, 158, 250);
+    background-image: url(https://cdn.unifiedcommerce.com/content/product/media/large/21081600019-1-E1FB83AC-C2D9-49A2-CF93A36480369800.webp);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+     font-family: 'Futura';
+
+}
+.menu-container {
+
+    width: 400px;
+    min-height: 200px;
+    padding: 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    background-color: rgba(0, 0, 0, 0.864);
+    border-radius: 12px;
+    box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    color:  rgb(245, 224, 183);
+
+    border: 2px solid rgb(188, 188, 9);
+    padding: 25px;
+    font-family: 'Futura';
+
+}
+.menu-button {
+    width: 200px;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 10px;
+    font-size: 30px;
+    cursor: pointer;
+    background-color: rgb(245, 224, 183);
+    border: 2px solid yellow;
+    color: black;
+    font-family: 'Futura' ;
+
+}
+.menu-button:hover {
+    background-color: yellow;
+    color: black;
+    border: 2px solid yellow;
+}
+.other-button {
+    width: 100px;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    background-color:rgb(245, 224, 183);
+    border: 2px solid yellow;
+    color: black;
+    font-family: 'Futura';
+
+}
+.other-button:hover {
+    background-color: yellow;
+    color: black;
+    border: 2px solid yellow;
+}
+.account-button-row{
+    display: flex;
+    justify-content:center;
+   gap: 12px;
+}
+.account-button-row .other-button{
+    margin: 0;
+}

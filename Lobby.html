@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Loteria Party Lobby</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='Lobby.css') }}">
+</head>
+
+<body>
+
+    <main id="lobby"
+          data-state-url="{{ url_for('LobbyState', room_code=room.room_code) }}"
+          data-ready-url="{{ url_for('SetReady', room_code=room.room_code) }}"
+          data-leave-url="{{ url_for('LeaveParty', room_code=room.room_code) }}"
+          data-start-url="{{ url_for('StartGame', room_code=room.room_code) }}"
+          data-login-url="{{ url_for('Login') }}"
+          data-party-url="{{ url_for('BlitzMenu') if room.mode == 'blitz' else url_for('Party') }}">
+
+        <h1>{% if room.mode == 'blitz' %}Blitz{% else %}Party{% endif %} Lobby</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <p class="message {{ category }}">
+            {{ message }}
+        </p>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <h2>Room Code: {{ room.room_code }}</h2>
+
+        <p>Share this code with your friends!</p>
+
+        <div id="joinNotification"
+             class="lobby-banner"
+             style="display: none;"></div>
+
+        <p id="roomStatus">
+            Room Status: {{ room.status }}
+        </p>
+
+        <p id="connectionStatus">
+            Connecting...
+        </p>
+
+        <h2 id="playerCount">
+            Players ({{ players|length }}/{{ room.max_players }})
+        </h2>
+
+        <div id="playerList">
+
+            {% for player in players %}
+
+            <div class="lobby-player">
+
+                <img src="{{ url_for('static', filename=player.user.avatar) }}"
+                     alt="Player Avatar"
+                     class="lobby-avatar">
+
+                <strong>{{ player.user.username }}</strong>
+
+                {% if player.user_id == room.host_id %}
+                <span>(Host)</span>
+                {% endif %}
+
+                {% if player.is_ready %}
+                <span style="color: green; font-weight: bold;">- Ready</span>
+                {% else %}
+                <span style="color: gray;">- Not Ready</span>
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% if is_host %}
+
+        <button id="startButton" disabled>
+            Start Game (Waiting for Players)
+        </button>
+
+        <button id="readyButton" hidden>
+            Ready
+        </button>
+
+        {% else %}
+
+        <button id="startButton" hidden disabled>
+            Start Game
+        </button>
+
+        <button id="readyButton">
+            Ready Up
+        </button>
+
+        {% endif %}
+
+        <p id="readinessStatus">
+            Waiting for player readiness...
+        </p>
+
+        <p id="actionMessage"></p>
+
+        <button id="leaveButton">
+            Leave Party
+        </button>
+
+        <br><br>
+
+        <a href="{{ url_for('BlitzMenu') if room.mode == 'blitz' else url_for('Party') }}">
+            Back to Menu
+        </a>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='Lobby.js') }}"></script>
+
+</body>
+
+</html>

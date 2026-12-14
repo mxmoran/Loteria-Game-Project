@@ -1,0 +1,27 @@
+/* Player profile picture */
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #333;
+}
+/* Profile validation messages */
+.message {
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+    .message.error {
+        color: #b91c1c;
+        background-color: #fee2e2;
+        border: 1px solid #f87171;
+    }
+
+    .message.success {
+        color: #166534;
+        background-color: #dcfce7;
+        border: 1px solid #86efac;
+    }

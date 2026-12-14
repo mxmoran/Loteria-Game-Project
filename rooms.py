@@ -3,8 +3,9 @@ import string
 from flask import render_template, session, redirect, url_for, flash, abort, request, jsonify
 from sqlalchemy.exc import SQLAlchemyError
 from extensions import db
-from models import User, Room, RoomPlayer
+from models import User, Room, RoomPlayer, Game
 from auth import login_required
+
 
 # Generates a unique six-character room code.
 def generate_room_code():
@@ -27,6 +28,22 @@ def generate_room_code():
 
             return room_code
 
+
+# Resolves the redirect target for an existing active room membership.
+def _redirect_for_existing_room(room):
+
+    if room.status == "playing":
+        active_game = Game.query.filter_by(
+            room_id=room.id,
+            status="playing"
+        ).order_by(Game.id.desc()).first()
+
+        if active_game is not None:
+            return redirect(url_for("GameView", game_id=active_game.id))
+
+    return redirect(url_for("Lobby", room_code=room.room_code))
+
+
 # Displays the multiplayer party menu.
 @login_required
 def Party():
@@ -39,6 +56,7 @@ def Party():
         "Party.html",
         user=user
     )
+
 
 # Creates a private multiplayer party.
 @login_required
@@ -59,12 +77,7 @@ def CreateParty():
             "error"
         )
 
-        return redirect(
-            url_for(
-                "Lobby",
-                room_code=existing_membership.room.room_code
-            )
-        )
+        return _redirect_for_existing_room(existing_membership.room)
 
     try:
 
@@ -114,15 +127,17 @@ def CreateParty():
 
         return redirect(url_for("Party"))
 
+
 # Displays a multiplayer party lobby.
 @login_required
 def Lobby(room_code):
 
     user_id = session["user_id"]
 
-    # Retrieve the requested room.
-    room = Room.query.filter_by(
-        room_code=room_code.upper()
+    # Retrieve the requested room (accepts both party and blitz).
+    room = Room.query.filter(
+        Room.room_code == room_code.upper(),
+        Room.mode.in_(["party", "blitz"])
     ).first()
 
     if room is None:
@@ -138,6 +153,16 @@ def Lobby(room_code):
     if membership is None:
 
         abort(403)
+
+    # Redirect automatically if a game is already running.
+    if room.status == "playing":
+        active_game = Game.query.filter_by(
+            room_id=room.id,
+            status="playing"
+        ).order_by(Game.id.desc()).first()
+
+        if active_game is not None:
+            return redirect(url_for("GameView", game_id=active_game.id))
 
     # Retrieve all players in the room.
     players = RoomPlayer.query.filter_by(
@@ -155,6 +180,7 @@ def Lobby(room_code):
         players=players,
         is_host=is_host
     )
+
 
 # Allows a player to join an existing multiplayer party.
 @login_required
@@ -209,12 +235,7 @@ def JoinParty():
                     "error"
                 )
 
-            return redirect(
-                url_for(
-                    "Lobby",
-                    room_code=existing_membership.room.room_code
-                )
-            )
+            return _redirect_for_existing_room(existing_membership.room)
 
         # Prevent joining rooms that are not waiting.
         if room.status != "waiting":
@@ -266,7 +287,8 @@ def JoinParty():
 
         return redirect(url_for("Party"))
 
-    # Returns the current multiplayer lobby state.
+
+# Returns the current multiplayer lobby state.
 def LobbyState(room_code):
 
     # Verify authentication.
@@ -290,9 +312,10 @@ def LobbyState(room_code):
                 error="Authentication required."
             ), 401
 
-        # Retrieve the requested room.
-        room = Room.query.filter_by(
-            room_code=room_code.upper()
+        # Retrieve the requested room (accepts both party and blitz).
+        room = Room.query.filter(
+            Room.room_code == room_code.upper(),
+            Room.mode.in_(["party", "blitz"])
         ).first()
 
         if room is None:
@@ -341,7 +364,7 @@ def LobbyState(room_code):
         all_ready = all(
             player.is_ready for player in players
         )
-        
+
         # Determine whether the party meets the
         # requirements to start a game.
         can_start = (
@@ -349,6 +372,13 @@ def LobbyState(room_code):
             and len(players) >= 2
             and all_ready
         )
+
+        active_game = None
+        if room.status == "playing":
+            active_game = Game.query.filter_by(
+                room_id=room.id,
+                status="playing"
+            ).order_by(Game.id.desc()).first()
 
         # Return the current room state.
         response = jsonify({
@@ -361,7 +391,13 @@ def LobbyState(room_code):
             "player_count": len(players),
             "players": player_list,
             "all_ready": all_ready,
-            "can_start": can_start
+            "can_start": can_start,
+            "game_id": active_game.id if active_game else None,
+            "game_url": (
+                url_for("GameView", game_id=active_game.id)
+                if active_game
+                else None
+            )
         })
 
         # Prevent browsers from caching old lobby states.
@@ -377,7 +413,8 @@ def LobbyState(room_code):
             error="Unable to retrieve lobby state."
         ), 500
 
-    # Updates the authenticated player's readiness.
+
+# Updates the authenticated player's readiness.
 def SetReady(room_code):
 
     user_id = session.get("user_id")
@@ -413,9 +450,10 @@ def SetReady(room_code):
                 error="Authentication required."
             ), 401
 
-        # Retrieve the requested room.
-        room = Room.query.filter_by(
-            room_code=room_code.upper()
+        # Retrieve the requested room (accepts both party and blitz).
+        room = Room.query.filter(
+            Room.room_code == room_code.upper(),
+            Room.mode.in_(["party", "blitz"])
         ).first()
 
         if room is None:
@@ -468,7 +506,8 @@ def SetReady(room_code):
             error="Unable to update readiness."
         ), 500
 
-    # Allows an authenticated player to leave a party.
+
+# Allows an authenticated player to leave a party.
 def LeaveParty(room_code):
 
     user_id = session.get("user_id")
@@ -492,9 +531,10 @@ def LeaveParty(room_code):
                 error="Authentication required."
             ), 401
 
-        # Retrieve the requested room.
-        room = Room.query.filter_by(
-            room_code=room_code.upper()
+        # Retrieve the requested room (accepts both party and blitz).
+        room = Room.query.filter(
+            Room.room_code == room_code.upper(),
+            Room.mode.in_(["party", "blitz"])
         ).first()
 
         if room is None:
@@ -515,7 +555,7 @@ def LeaveParty(room_code):
                 error="You do not belong to this party."
             ), 403
 
-        # Prevent leaving during an active game for now.
+        # Prevent leaving during an active game.
         if room.status == "playing":
 
             return jsonify(
@@ -555,9 +595,11 @@ def LeaveParty(room_code):
         # Save all changes.
         db.session.commit()
 
+        target_url = url_for("BlitzMenu") if room.mode == "blitz" else url_for("Party")
+
         return jsonify({
             "message": "You successfully left the party.",
-            "redirect_url": url_for("Party")
+            "redirect_url": target_url
         }), 200
 
     except SQLAlchemyError:

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Player Profile</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='Profile.css') }}">
+</head>
+
+<body>
+
+    <h1>Player Profile</h1>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <p class="message {{ category }}">
+        {{ message }}
+    </p>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <img src="{{ url_for('static', filename=user.avatar) }}"
+         alt="Player Profile Picture"
+         class="profile-avatar">
+
+    <h2>{{ user.username }}</h2>
+
+    <p>
+        Member since:
+        {{ user.created_at.strftime('%B %d, %Y') }}
+    </p>
+
+    <h2>Player Statistics</h2>
+
+    <p>Games Played: {{ statistics.games_played }}</p>
+
+    <p>Wins: {{ statistics.wins }}</p>
+
+    <p>Losses: {{ statistics.losses }}</p>
+
+    <p>Draws: {{ statistics.draws }}</p>
+
+    <p>Win Rate: {{ statistics.win_rate }}%</p>
+
+    <h3>Change Profile Picture</h3>
+
+    <form action="{{ url_for('UploadAvatar') }}"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <input type="file"
+               name="avatar"
+               accept="image/png,image/jpeg,image/webp"
+               required>
+
+        <br><br>
+
+        <button type="submit">Upload Picture</button>
+
+    </form>
+
+    <p>Supported formats: PNG, JPEG, WebP.</p>
+    <p>Maximum file size: 5 MB.</p>
+
+    <br><br>
+
+    <a href="{{ url_for('Menu') }}">
+        Back to Main Menu
+    </a>
+
+</body>
+
+</html>
