@@ -12,13 +12,12 @@
 body{
   margin:0;min-height:100vh;color:var(--text);
   font:16px system-ui,sans-serif;
-  /* CHANGE THIS PATH to the collage image your lobby pages use,
-     relative to Game.css (e.g. static/images/loteria-bg.jpg) */
+
   background:
     linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
     url("https://cdn.unifiedcommerce.com/content/product/media/large/21081600019-1-E1FB83AC-C2D9-49A2-CF93A36480369800.webp") center/cover fixed #1a1405;
 }
-main{max-width:1250px;margin:auto;padding:24px}
+main{max-width:800px;margin:auto;padding:16px}
 
 /* panels */
 header,section,aside{
@@ -28,10 +27,10 @@ header,section,aside{
   padding:16px;
   min-width:0;
 }
-header{margin-bottom:20px}
+header{margin-bottom:20px; text-align:center}
 header p{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
 #status{color:var(--ok)}
-h1{color:var(--gold);margin:0;font-size:2.2rem}
+h1{color:var(--gold);margin:0;font-size:1.8rem}
 h2,h3{color:var(--gold);margin:0 0 10px}
 h2{font-size:1.15rem}
 h3{font-size:1rem;margin-top:16px}
@@ -44,8 +43,9 @@ section p,aside p{color:var(--muted);font-size:.85rem}
 }
 
 /* board */
-#board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .tile{
+    min-height: 70px; padding: 4px; 
   position:relative;min-height:90px;aspect-ratio:3/4;padding:6px;
   background:rgba(0,0,0,.55);
   border:1px solid var(--gold-border);
