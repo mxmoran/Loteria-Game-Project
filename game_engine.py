@@ -16,31 +16,18 @@ DECK_EXHAUSTION_GRACE = 4.0
 
 #Party Mode configuration.
 MIN_PARTY_PLAYERS = 2
-MAX_PARTY_PLAYERS = 4
+MAX_PARTY_PLAYERS = 10
 
 #Blitz Matchmaking configuration.
 BLITZ_MIN_PLAYERS = 2
-BLITZ_MAX_PLAYERS = 4
+BLITZ_MAX_PLAYERS = 10
 BLITZ_WAIT_SECONDS = 5.0
 BLITZ_DRAW_INTERVAL = 2.0
 
 #All 10 valid winning patterns for a 4x4 board (horizontal, vertical, diagonal).
+# A complete 4x4 board is the only winning pattern.
 WINNING_PATTERNS = [
-    #Horizontal lines.
-    {0, 1, 2, 3},
-    {4, 5, 6, 7},
-    {8, 9, 10, 11},
-    {12, 13, 14, 15},
-
-    #Vertical lines.
-    {0, 4, 8, 12},
-    {1, 5, 9, 13},
-    {2, 6, 10, 14},
-    {3, 7, 11, 15},
-
-    #Diagonal lines.
-    {0, 5, 10, 15},
-    {3, 6, 9, 12}
+    set(range(16))
 ]
 
 
