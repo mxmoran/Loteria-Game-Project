@@ -90,7 +90,7 @@ def CreateParty():
             host_id=user_id,
             mode="party",
             status="waiting",
-            max_players=4
+            max_players=10
         )
 
         db.session.add(room)
