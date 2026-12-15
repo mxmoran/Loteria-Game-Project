@@ -1,15 +1,16 @@
-* {
+*, *::before, *::after {
     box-sizing: border-box;
 }
 
 body {
     position: relative;
     margin: 0;
-    min-height: 100vh;
+    min-height: 100dvh;
     display: grid;
     place-items: center;
-    padding: 24px 16px;
-    font-family: 'Futura', sans-serif;
+    padding: clamp(14px, 3vw, 28px) clamp(12px, 3vw, 20px);
+    font-family: 'Futura', system-ui, -apple-system, sans-serif;
+    font-size: clamp(0.92rem, 1.3vw, 1rem);
     color: #ecfdf5;
     background-color: #07120e;
     background-image: url("https://cdn.unifiedcommerce.com/content/product/media/large/21081600019-1-E1FB83AC-C2D9-49A2-CF93A36480369800.webp");
@@ -35,9 +36,8 @@ body::before {
 .profile-panel {
     position: relative;
     z-index: 1;
-    width: 100%;
-    max-width: 500px;
-    padding: 28px 24px;
+    width: min(500px, 100%);
+    padding: clamp(18px, 4vw, 28px) clamp(14px, 3.5vw, 24px);
     border-radius: 12px;
     background-color: rgba(0, 0, 0, 0.864);
     border: 2px solid #10b981;
@@ -46,20 +46,20 @@ body::before {
 
 .profile-header {
     text-align: center;
-    margin-bottom: 18px;
+    margin-bottom: clamp(12px, 2.5vw, 18px);
 }
 
 .profile-header h1 {
     margin: 0 0 12px;
-    font-size: 30px;
+    font-size: clamp(1.5rem, 4.5vw, 1.9rem);
     color: #34d399;
     letter-spacing: 0.5px;
 }
 
 .profile-avatar {
     display: block;
-    width: 108px;
-    height: 108px;
+    width: clamp(84px, 20vw, 108px);
+    height: clamp(84px, 20vw, 108px);
     margin: 0 auto 12px;
     object-fit: cover;
     border-radius: 50%;
@@ -69,40 +69,41 @@ body::before {
 
 .profile-username {
     margin: 0 0 4px;
-    font-size: 21px;
+    font-size: clamp(1.1rem, 2.8vw, 1.35rem);
     font-weight: bold;
     color: #ecfdf5;
+    overflow-wrap: anywhere;
 }
 
 .profile-subtitle {
     margin: 0;
-    font-size: 14px;
+    font-size: clamp(0.82rem, 1.5vw, 0.9rem);
     color: #a7f3d0;
 }
 
 .profile-status {
     min-height: 18px;
     margin: 0 0 12px;
-    font-size: 14px;
+    font-size: clamp(0.82rem, 1.5vw, 0.9rem);
     font-weight: bold;
     text-align: center;
 }
 
 .message {
-    padding: 10px 14px;
-    margin: 10px 0 16px;
+    padding: clamp(8px, 1.8vw, 12px) clamp(12px, 2.5vw, 16px);
+    margin: 10px 0 clamp(12px, 2.5vw, 16px);
     border-radius: 6px;
     background-color: rgba(16, 185, 129, 0.14);
     border: 1px solid rgba(52, 211, 153, 0.65);
     color: #a7f3d0;
     font-weight: bold;
-    font-size: 14px;
+    font-size: clamp(0.82rem, 1.5vw, 0.9rem);
     text-align: center;
 }
 
 .profile-card {
-    padding: 16px;
-    margin-bottom: 14px;
+    padding: clamp(12px, 2.5vw, 16px);
+    margin-bottom: clamp(10px, 2vw, 14px);
     border-radius: 6px;
     background-color: rgba(16, 185, 129, 0.05);
     border: 1px solid rgba(52, 211, 153, 0.35);
@@ -110,31 +111,32 @@ body::before {
 
 .profile-card h2 {
     margin: 0 0 10px;
-    font-size: 18px;
+    font-size: clamp(1.05rem, 2.2vw, 1.2rem);
     color: #d1fae5;
 }
 
 .profile-card p {
     margin: 0 0 10px;
-    font-size: 14px;
+    font-size: clamp(0.82rem, 1.5vw, 0.9rem);
     color: #e5e7eb;
 }
 
 .stats-list {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: clamp(6px, 1.5vw, 10px);
 }
 
 .stat-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 8px 12px;
+    gap: 10px;
+    padding: clamp(8px, 1.8vw, 10px) clamp(10px, 2.2vw, 14px);
     border-radius: 6px;
     background-color: rgba(0, 0, 0, 0.45);
     border: 1px solid rgba(167, 243, 208, 0.22);
-    font-size: 14px;
+    font-size: clamp(0.82rem, 1.5vw, 0.9rem);
 }
 
 .stat-label {
@@ -144,19 +146,21 @@ body::before {
 .stat-value {
     font-weight: bold;
     color: #ecfdf5;
+    text-align: right;
 }
 
 .profile-form {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: clamp(8px, 1.8vw, 12px);
 }
 
 .file-input {
     width: 100%;
+    min-height: 44px;
     padding: 8px 10px;
-    font-size: 14px;
-    font-family: 'Futura', sans-serif;
+    font-size: clamp(0.82rem, 1.5vw, 0.9rem);
+    font-family: 'Futura', system-ui, -apple-system, sans-serif;
     color: #ecfdf5;
     background-color: rgba(0, 0, 0, 0.5);
     border: 1px solid rgba(52, 211, 153, 0.5);
@@ -170,10 +174,10 @@ body::before {
 
 .file-input::file-selector-button {
     margin-right: 12px;
-    padding: 8px 14px;
-    font-size: 14px;
+    padding: 8px clamp(10px, 2vw, 14px);
+    font-size: clamp(0.8rem, 1.5vw, 0.9rem);
     font-weight: bold;
-    font-family: 'Futura', sans-serif;
+    font-family: 'Futura', system-ui, -apple-system, sans-serif;
     color: #062016;
     background-color: #34d399;
     border: none;
@@ -188,9 +192,10 @@ body::before {
 
 .primary-profile-btn,
 .back-menu-btn {
-    padding: 10px 20px;
-    font-size: 16px;
-    font-family: 'Futura', sans-serif;
+    min-height: 44px;
+    padding: 10px clamp(14px, 3vw, 20px);
+    font-size: clamp(0.9rem, 1.8vw, 1rem);
+    font-family: 'Futura', system-ui, -apple-system, sans-serif;
     border-radius: 6px;
     cursor: pointer;
     text-decoration: none;
@@ -218,20 +223,22 @@ body::before {
 
 .profile-hint {
     margin: 2px 0 0;
-    font-size: 13px;
+    font-size: clamp(0.78rem, 1.4vw, 0.85rem);
     color: #cbd5e1;
     line-height: 1.4;
 }
 
 .profile-footer {
-    margin-top: 16px;
+    margin-top: clamp(12px, 2.5vw, 16px);
     text-align: center;
 }
 
 .back-menu-btn {
-    display: inline-block;
-    padding: 8px 16px;
-    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px clamp(12px, 2.5vw, 16px);
+    font-size: clamp(0.82rem, 1.5vw, 0.9rem);
     background-color: transparent;
     border: 1px solid rgba(167, 243, 208, 0.45);
     color: #a7f3d0;
@@ -241,4 +248,16 @@ body::before {
     background-color: #34d399;
     border-color: #34d399;
     color: #062016;
+}
+
+@media (max-width: 480px) {
+    .stat-row {
+        flex-wrap: wrap;
+    }
+
+    .file-input::file-selector-button {
+        display: block;
+        width: 100%;
+        margin: 0 0 8px 0;
+    }
 }
