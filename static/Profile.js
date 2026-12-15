@@ -89,7 +89,10 @@ if (avatarForm) {
             return;
         }
 
-        const file = avatarInput && avatarInput.files ? avatarInput.files[0] : null;
+        const file = avatarInput && avatarInput.files
+            ? avatarInput.files[0]
+            : null;
+
         const validationError = validateSelectedFile(file);
 
         if (validationError) {
@@ -105,9 +108,8 @@ if (avatarForm) {
             uploadButton.textContent = "Uploading...";
         }
 
-        if (avatarInput) {
-            avatarInput.disabled = true;
-        }
+        // Do not disable avatarInput.
+        // Disabled inputs are excluded from form submissions.
 
         setProfileMessage("Uploading profile picture...", false);
     });
@@ -122,7 +124,4 @@ window.addEventListener("pageshow", () => {
         uploadButton.textContent = "Upload Picture";
     }
 
-    if (avatarInput) {
-        avatarInput.disabled = false;
-    }
 });
