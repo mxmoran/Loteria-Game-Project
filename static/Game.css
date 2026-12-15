@@ -1,1 +1,114 @@
-*{box-sizing:border-box}body{margin:0;background:#f5efe2;color:#30271e;font:16px system-ui,sans-serif}main{max-width:1250px;margin:auto;padding:24px}header{border-bottom:2px solid #bda77e;margin-bottom:20px}h1{color:#8c3429;margin:0;font-size:2.4rem}h2{font-size:1.25rem}.layout{display:grid;grid-template-columns:minmax(160px,1fr) minmax(300px,2.5fr) minmax(140px,1fr);gap:20px}section,aside{background:#fffaf0;border:1px solid #d9c9ac;border-radius:12px;padding:16px;min-width:0}#board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.tile{position:relative;min-height:90px;aspect-ratio:3/4;padding:4px;background:#fff;border:2px solid #bda77e;color:#30271e;border-radius:6px;overflow:hidden}.face{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:100%;font-size:clamp(.65rem,1.5vw,.95rem);overflow-wrap:anywhere}.face img{width:100%;min-height:0;max-height:80%;object-fit:contain}.tile:disabled{opacity:.65;cursor:default}.tile.marked{background:#d4e8d1;border-color:#317443;opacity:1}.tile.marked:after{content:'✓';position:absolute;top:2px;right:4px;color:#17642c;background:white;border-radius:50%;padding:2px 5px;font-weight:bold}.current{height:200px;background:#fff;border:1px solid #bda77e;border-radius:8px;padding:8px}.current .face{font-size:1.1rem}button{cursor:pointer;font:inherit}button:disabled{cursor:default;opacity:.55}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}.actions button{background:#8c3429;color:white;border:0;border-radius:6px;padding:10px 14px}.actions a{color:#8c3429}#history{max-height:180px;overflow:auto;font-size:.85rem;line-height:1.6}#message{min-height:1.5em}#result{color:#317443}[hidden]{display:none!important}@media(max-width:850px){.layout{grid-template-columns:1fr}.current{height:150px}main{padding:12px}}
+:root{
+  --gold:#f5c518;
+  --gold-border:#d4a017;
+  --panel:rgba(0,0,0,.82);
+  --orange:#f97316;
+  --danger:#dc2626;
+  --text:#fff;
+  --muted:#d4d4d4;
+  --ok:#4ade80;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;color:var(--text);
+  font:16px system-ui,sans-serif;
+  /* CHANGE THIS PATH to the collage image your lobby pages use,
+     relative to Game.css (e.g. static/images/loteria-bg.jpg) */
+  background:
+    linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+    url("https://cdn.unifiedcommerce.com/content/product/media/large/21081600019-1-E1FB83AC-C2D9-49A2-CF93A36480369800.webp") center/cover fixed #1a1405;
+}
+main{max-width:1250px;margin:auto;padding:24px}
+
+/* panels */
+header,section,aside{
+  background:var(--panel);
+  border:1px solid var(--gold-border);
+  border-radius:8px;
+  padding:16px;
+  min-width:0;
+}
+header{margin-bottom:20px}
+header p{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+#status{color:var(--ok)}
+h1{color:var(--gold);margin:0;font-size:2.2rem}
+h2,h3{color:var(--gold);margin:0 0 10px}
+h2{font-size:1.15rem}
+h3{font-size:1rem;margin-top:16px}
+section p,aside p{color:var(--muted);font-size:.85rem}
+
+.layout{
+  display:grid;
+  grid-template-columns:minmax(160px,1fr) minmax(300px,2.5fr) minmax(140px,1fr);
+  gap:20px;align-items:start;
+}
+
+/* board */
+#board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{
+  position:relative;min-height:90px;aspect-ratio:3/4;padding:6px;
+  background:rgba(0,0,0,.55);
+  border:1px solid var(--gold-border);
+  color:#e5e5e5;border-radius:8px;overflow:hidden;
+}
+.tile:not(:disabled):hover{border-color:var(--gold)}
+.face{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;height:100%;
+  font-size:clamp(.65rem,1.5vw,.95rem);overflow-wrap:anywhere;
+}
+.face img{width:100%;min-height:0;max-height:80%;object-fit:contain}
+.tile:disabled{opacity:.7;cursor:default}
+.tile.marked{
+  background:rgba(245,197,24,.12);
+  border:2px solid var(--gold);
+  box-shadow:0 0 14px rgba(245,197,24,.7);
+  color:var(--gold);opacity:1;
+}
+.tile.marked:after{
+  content:'✓';position:absolute;top:4px;right:4px;
+  color:#141413;background:var(--gold);
+  border-radius:50%;padding:2px 6px;font-weight:bold;
+}
+
+/* current card + history */
+.current{
+  height:200px;padding:8px;
+  background:rgba(0,0,0,.4);
+  border:1px solid var(--gold-border);
+  border-radius:8px;
+}
+.current .face{font-size:1.1rem}
+#history{max-height:180px;overflow:auto;font-size:.85rem;line-height:1.6;color:var(--text)}
+
+/* players (matches the lobby rows) */
+#players>*{
+  padding:8px 10px;margin-bottom:10px;
+  border:1px solid var(--gold-border);border-radius:6px;
+  background:rgba(0,0,0,.4);font-size:.9rem;
+}
+
+/* buttons */
+button{cursor:pointer;font:inherit}
+button:disabled{cursor:default;opacity:.5}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.actions button{
+  border:0;border-radius:6px;padding:12px 20px;
+  min-height:44px;font-weight:700;color:#fff;
+}
+#claim,#rematch{background:var(--orange);color:#141413}
+#leave{background:var(--danger)}
+.actions a{
+  color:var(--gold);border:1px solid var(--gold-border);
+  border-radius:6px;padding:11px 16px;text-decoration:none;
+}
+
+#message{min-height:1.5em;color:var(--text)}
+#result{color:var(--gold)}
+[hidden]{display:none!important}
+
+@media(max-width:850px){
+  .layout{grid-template-columns:1fr}
+  .current{height:150px}
+  main{padding:12px}
+}
