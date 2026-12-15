@@ -21,7 +21,7 @@ def login_required(function):
         # Verify that the account still exists.
         user = db.session.get(User, session["user_id"])
 
-        if user is None:
+        if user is None or user.username != session.get("username"):
 
             session.clear()
 
