@@ -1,15 +1,16 @@
-* {
+*, *::before, *::after {
     box-sizing: border-box;
 }
 
 body {
     position: relative;
     margin: 0;
-    min-height: 100vh;
+    min-height: 100dvh;
     display: grid;
     place-items: center;
-    padding: 24px 16px;
-    font-family: 'Futura', sans-serif;
+    padding: clamp(14px, 3vw, 28px) clamp(12px, 3vw, 20px);
+    font-family: 'Futura', system-ui, -apple-system, sans-serif;
+    font-size: clamp(0.92rem, 1.3vw, 1rem);
     color: #f0f9ff;
     background-color: #070b14;
     background-image: url("https://cdn.unifiedcommerce.com/content/product/media/large/21081600019-1-E1FB83AC-C2D9-49A2-CF93A36480369800.webp");
@@ -45,9 +46,8 @@ body::before {
 .mode-panel {
     position: relative;
     z-index: 1;
-    width: 100%;
-    max-width: 500px;
-    padding: 28px 24px;
+    width: min(500px, 100%);
+    padding: clamp(18px, 4vw, 28px) clamp(14px, 3.5vw, 24px);
     border-radius: 12px;
     background-color: rgba(0, 0, 0, 0.864);
     border: 2px solid #38bdf8;
@@ -56,28 +56,28 @@ body::before {
 
 .mode-header {
     text-align: center;
-    margin-bottom: 16px;
+    margin-bottom: clamp(12px, 2.5vw, 18px);
 }
 
 .mode-header h1 {
     margin: 0 0 6px;
-    font-size: 30px;
+    font-size: clamp(1.5rem, 4.5vw, 1.9rem);
     color: #38bdf8;
     letter-spacing: 0.5px;
 }
 
 .mode-subtitle {
     margin: 0;
-    font-size: 15px;
+    font-size: clamp(0.85rem, 1.6vw, 0.95rem);
     color: #bae6fd;
 }
 
 .blitz-badge {
-    padding: 10px 14px;
-    margin: 0 0 16px;
+    padding: clamp(8px, 1.8vw, 12px) clamp(10px, 2.5vw, 14px);
+    margin: 0 0 clamp(12px, 2.5vw, 16px);
     border-radius: 6px;
     text-align: center;
-    font-size: 14px;
+    font-size: clamp(0.8rem, 1.5vw, 0.9rem);
     font-weight: bold;
     color: #fef08a;
     background-color: rgba(250, 204, 21, 0.14);
@@ -87,24 +87,24 @@ body::before {
 .mode-status {
     min-height: 18px;
     margin: 0 0 12px;
-    font-size: 14px;
+    font-size: clamp(0.8rem, 1.5vw, 0.9rem);
     font-weight: bold;
     text-align: center;
 }
 
 .mode-banner {
-    padding: 10px 15px;
-    margin: 10px 0 16px;
+    padding: clamp(8px, 1.8vw, 12px) clamp(12px, 2.5vw, 16px);
+    margin: 10px 0 clamp(12px, 2.5vw, 16px);
     border-radius: 6px;
     font-weight: bold;
-    font-size: 14px;
+    font-size: clamp(0.8rem, 1.5vw, 0.9rem);
     text-align: center;
     border: 1px solid #ccc;
 }
 
 .mode-card {
-    padding: 16px;
-    margin-bottom: 14px;
+    padding: clamp(12px, 2.5vw, 16px);
+    margin-bottom: clamp(10px, 2vw, 14px);
     border-radius: 6px;
     background-color: rgba(56, 189, 248, 0.06);
     border: 1px solid rgba(56, 189, 248, 0.35);
@@ -112,20 +112,20 @@ body::before {
 
 .mode-card h2 {
     margin: 0 0 6px;
-    font-size: 18px;
+    font-size: clamp(1.05rem, 2.2vw, 1.2rem);
     color: #e0f2fe;
 }
 
 .mode-card p {
     margin: 0 0 12px;
-    font-size: 14px;
+    font-size: clamp(0.82rem, 1.5vw, 0.9rem);
     color: #cbd5e1;
 }
 
 .mode-form {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: clamp(8px, 1.8vw, 12px);
 }
 
 .mode-form.inline-join {
@@ -136,10 +136,12 @@ body::before {
 
 .room-code-input {
     flex: 1 1 160px;
+    min-width: 0;
+    min-height: 44px;
     padding: 10px 12px;
-    font-size: 16px;
-    font-family: 'Futura', sans-serif;
-    letter-spacing: 3px;
+    font-size: clamp(0.95rem, 2vw, 1.05rem);
+    font-family: 'Futura', system-ui, -apple-system, sans-serif;
+    letter-spacing: clamp(1.5px, 0.6vw, 3px);
     text-transform: uppercase;
     text-align: center;
     border-radius: 6px;
@@ -157,9 +159,10 @@ body::before {
 .primary-mode-btn,
 .secondary-mode-btn,
 .back-menu-btn {
-    padding: 10px 20px;
-    font-size: 16px;
-    font-family: 'Futura', sans-serif;
+    min-height: 44px;
+    padding: 10px clamp(14px, 3vw, 20px);
+    font-size: clamp(0.9rem, 1.8vw, 1rem);
+    font-family: 'Futura', system-ui, -apple-system, sans-serif;
     border-radius: 6px;
     cursor: pointer;
     text-decoration: none;
@@ -198,14 +201,16 @@ body::before {
 }
 
 .mode-footer {
-    margin-top: 16px;
+    margin-top: clamp(12px, 2.5vw, 16px);
     text-align: center;
 }
 
 .back-menu-btn {
-    display: inline-block;
-    padding: 8px 16px;
-    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px clamp(12px, 2.5vw, 16px);
+    font-size: clamp(0.82rem, 1.5vw, 0.9rem);
     background-color: transparent;
     border: 1px solid rgba(186, 230, 253, 0.45);
     color: #bae6fd;
@@ -215,4 +220,16 @@ body::before {
     background-color: #38bdf8;
     border-color: #38bdf8;
     color: #070b14;
+}
+
+@media (max-width: 480px) {
+    .mode-form.inline-join {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .room-code-input,
+    .secondary-mode-btn {
+        width: 100%;
+    }
 }
