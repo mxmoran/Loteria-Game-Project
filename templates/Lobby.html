@@ -12,6 +12,7 @@
 <body>
 
     <main id="lobby"
+        class="{{ 'blitz-lobby' if room.mode == 'blitz' else 'party-lobby' }}"
           data-state-url="{{ url_for('LobbyState', room_code=room.room_code) }}"
           data-ready-url="{{ url_for('SetReady', room_code=room.room_code) }}"
           data-leave-url="{{ url_for('LeaveParty', room_code=room.room_code) }}"

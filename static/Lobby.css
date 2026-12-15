@@ -188,3 +188,57 @@ body::before {
     border-color: #facc15;
     color: #111827;
 }
+
+/* Blitz Lobby - Blue Theme */
+#lobby.blitz-lobby {
+    border-color: #38bdf8;
+    box-shadow: 0 0 28px rgba(56, 189, 248, 0.2),
+                0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+#lobby.blitz-lobby h1 {
+    color: #38bdf8;
+}
+
+#lobby.blitz-lobby h2 {
+    color: #e0f2fe;
+}
+
+#lobby.blitz-lobby .message {
+    background-color: rgba(56, 189, 248, 0.14);
+    border-color: rgba(56, 189, 248, 0.65);
+    color: #bae6fd;
+}
+
+#lobby.blitz-lobby .lobby-player {
+    border-color: rgba(56, 189, 248, 0.35);
+}
+
+#lobby.blitz-lobby .lobby-avatar {
+    border-color: #38bdf8;
+}
+
+#lobby.blitz-lobby #readinessStatus {
+    color: #bae6fd;
+}
+
+#lobby.blitz-lobby #readyButton {
+    background-color: #0284c7;
+    border-color: #38bdf8;
+    color: white;
+}
+
+#lobby.blitz-lobby #readyButton:hover:not(:disabled) {
+    background-color: #0369a1;
+}
+
+#lobby.blitz-lobby a {
+    color: #bae6fd;
+    border-color: rgba(56, 189, 248, 0.45);
+}
+
+#lobby.blitz-lobby a:hover {
+    background-color: #38bdf8;
+    border-color: #38bdf8;
+    color: #070b14;
+}
