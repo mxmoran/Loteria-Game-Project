@@ -1,6 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lotería</title><link rel="stylesheet" href="{{ url_for('static', filename='Game.css') }}"></head>
-<body><main id="game" data-state-url="{{ state_url }}" data-mark-url="{{ mark_url }}" data-loteria-url="{{ loteria_url }}" data-abandon-url="{{ abandon_url }}" data-rematch-url="{{ rematch_url }}" data-login-url="{{ login_url }}" data-menu-url="{{ menu_url }}">
-<header><h1>¡Lotería!</h1><p>Room {{ room.room_code }} · {{ user.username }}</p><p id="status" role="status">Connecting…</p></header>
-<div class="layout"><section><h2>Current card</h2><div id="current" class="current">Waiting…</div><p id="count"></p><h3>Called cards</h3><div id="history"></div></section><section><h2>Your board</h2><p>Mark called cards and complete a row, column or diagonal.</p><div id="board"></div><div class="actions"><button id="claim" disabled>¡Lotería!</button><button id="leave" disabled>Forfeit game</button><button id="rematch" hidden disabled>Return to lobby</button><a id="menu" hidden href="{{ menu_url }}">Main menu</a></div><p id="message" role="status"></p><h2 id="result"></h2></section><aside><h2>Players</h2><div id="players"></div></aside></div></main><script src="{{ url_for('static', filename='Game.js') }}"></script></body></html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lotería</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='Game.css') }}">
+</head>
+<body>
+
+  {% include 'Music.html' %}
+  
+  <main id="game"
+        data-state-url="{{ state_url }}"
+        data-mark-url="{{ mark_url }}"
+        data-loteria-url="{{ loteria_url }}"
+        data-abandon-url="{{ abandon_url }}"
+        data-rematch-url="{{ rematch_url }}"
+        data-login-url="{{ login_url }}"
+        data-menu-url="{{ menu_url }}">
+
+    <header>
+      <h1>¡Lotería!</h1>
+      <p>Room {{ room.room_code }} · {{ user.username }}</p>
+      <p id="status" role="status">Connecting…</p>
+    </header>
+
+    <div class="layout">
+      <section aria-label="Called cards">
+        <h2>Current card</h2>
+        <div id="current" class="current">Waiting…</div>
+        <p id="count"></p>
+
+        <h3>Called cards</h3>
+        <div id="history"></div>
+      </section>
+
+      <section aria-label="Player board">
+        <h2>Your board</h2>
+        <p>Mark called cards and complete a row, column or diagonal.</p>
+        <div id="board"></div>
+
+        <div class="actions">
+          <button id="claim" type="button" disabled>¡Lotería!</button>
+          <button id="leave" type="button" disabled>Forfeit game</button>
+          <button id="rematch" type="button" hidden disabled>Return to lobby</button>
+          <a id="menu" hidden href="{{ menu_url }}">Main menu</a>
+        </div>
+
+        <p id="message" role="status"></p>
+        <h2 id="result"></h2>
+      </section>
+
+      <aside aria-label="Players">
+        <h2>Players</h2>
+        <div id="players"></div>
+      </aside>
+    </div>
+
+  </main>
+
+  <script src="{{ url_for('static', filename='Game.js') }}" defer></script>
+</body>
+</html>
