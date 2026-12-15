@@ -1,7 +1,7 @@
 import os
 import sqlite3
 
-from flask import Flask, render_template, session
+from flask import Flask, render_template, session, send_from_directory
 from sqlalchemy import event
 from sqlalchemy.engine import Engine
 
@@ -40,11 +40,15 @@ app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get(
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 # Configure profile picture uploads.
-app.config["UPLOAD_FOLDER"] = os.path.join(
-    app.static_folder,
-    "images",
-    "avatars",
-    "uploads"
+# Configure persistent profile picture storage.
+app.config["UPLOAD_FOLDER"] = os.environ.get(
+    "UPLOAD_FOLDER",
+    os.path.join(
+        app.static_folder,
+        "images",
+        "avatars",
+        "uploads"
+    )
 )
 
 # Limit the entire incoming request to 6 MB.
@@ -55,6 +59,23 @@ os.makedirs(
     app.config["UPLOAD_FOLDER"],
     exist_ok=True
 )
+
+# Serve uploaded profile pictures from persistent storage.
+@app.route("/static/images/avatars/uploads/<filename>")
+def serve_avatar(filename):
+    if os.path.isfile(
+        os.path.join(app.config["UPLOAD_FOLDER"], filename)
+    ):
+        return send_from_directory(
+            app.config["UPLOAD_FOLDER"],
+            filename
+        )
+
+    # Display the default avatar if the uploaded image is missing.
+    return send_from_directory(
+        os.path.join(app.static_folder, "images", "avatars"),
+        "default.png"
+    )
 
 
 # Improve SQLite concurrency for simultaneous player polling and actions.
