@@ -17,7 +17,7 @@ body{
     linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
     url("https://cdn.unifiedcommerce.com/content/product/media/large/21081600019-1-E1FB83AC-C2D9-49A2-CF93A36480369800.webp") center/cover fixed #1a1405;
 }
-main{max-width:800px;margin:auto;padding:16px}
+main{max-width:900px;margin:auto;padding:16px}
 
 /* panels */
 header,section,aside{
