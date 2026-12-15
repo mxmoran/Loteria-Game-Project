@@ -1,14 +1,21 @@
 document.addEventListener("DOMContentLoaded", () => {
   const audio = document.getElementById("loteria-bgm");
   const toggleBtn = document.getElementById("bgm-toggle");
-  if (!audio) return;
+  if (!audio || !toggleBtn) return;
 
   const ENABLED_KEY = "loteria_bgm_enabled";
   const TIME_KEY = "loteria_bgm_time";
   audio.volume = 0.3;
 
+  if (localStorage.getItem(ENABLED_KEY) === null) {
+    localStorage.setItem(ENABLED_KEY, "true");
+  }
+
+  function isMusicEnabled() {
+    return localStorage.getItem(ENABLED_KEY) !== "false";
+  }
+
   function syncButton(isPlaying) {
-    if (!toggleBtn) return;
     toggleBtn.textContent = isPlaying ? "Music: On" : "Music: Off";
     toggleBtn.setAttribute("aria-pressed", String(isPlaying));
   }
@@ -31,11 +38,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   async function playMusic() {
+    localStorage.setItem(ENABLED_KEY, "true");
     try {
       await audio.play();
-      localStorage.setItem(ENABLED_KEY, "true");
       syncButton(true);
-    } catch {
+    } catch (err) {
+      console.warn("Background music could not play:", err);
       syncButton(false);
     }
   }
@@ -46,10 +54,22 @@ document.addEventListener("DOMContentLoaded", () => {
     syncButton(false);
   }
 
+  audio.addEventListener("error", () => {
+    console.error("Audio source failed to load:", audio.currentSrc || audio.src);
+    toggleBtn.textContent = "Music: Unavailable";
+  });
+
   restorePosition();
   syncButton(false);
 
-  toggleBtn?.addEventListener("click", () => {
+  if (isMusicEnabled()) {
+    playMusic();
+  }
+
+  toggleBtn.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+
     if (audio.paused) {
       playMusic();
     } else {
@@ -57,8 +77,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  function startOnFirstInteraction() {
-    if (localStorage.getItem(ENABLED_KEY) !== "false") {
+  function startOnFirstInteraction(event) {
+    if (event.target === toggleBtn || toggleBtn.contains(event.target)) {
+      return;
+    }
+    if (isMusicEnabled() && audio.paused) {
       playMusic();
     }
     document.removeEventListener("pointerdown", startOnFirstInteraction);
