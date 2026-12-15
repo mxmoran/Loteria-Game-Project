@@ -527,7 +527,7 @@ def ClaimLoteria(game_id):
 
         if winning_pattern is None:
             return jsonify(
-                error="Not Loteria yet! You do not have a completed line."
+                error="Not Loteria yet! You do not have a completed board."
             ), 400
 
         updated_rows = (
