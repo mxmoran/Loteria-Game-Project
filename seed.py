@@ -8,7 +8,7 @@ CARD_NAMES = [
     "El Diablito",
     "La Dama",
     "El Catrín",
-    "El Paraguas"  
+    "El Paraguas",  
     "La Sirena",
     "La Escalera",
     "La Botella",
@@ -81,6 +81,12 @@ def seed_cards():
 
             db.session.add(card)
             added += 1
+            
+    # Update the renamed card without changing its ID.
+    renamed_card = db.session.get(Card, 26)
+
+    if renamed_card is not None:
+        renamed_card.name = "El Bailarín"
 
     db.session.commit()
 
