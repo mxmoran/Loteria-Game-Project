@@ -29,7 +29,7 @@ CARD_NAMES = [
   "La Luna",
   "El Cotorro",
   "El Borracho",
-  "El Negrito",
+  "El Bailarin",
   "El Corazón",
   "La Sandía",
   "El Tambor",
